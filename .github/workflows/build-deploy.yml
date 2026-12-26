@@ -3,9 +3,12 @@ name: Build and Deploy
 on:
   push:
     branches: [ "main" ]
+  # "Run workflow" button: rebuilds the site to pick up CMS changes
+  workflow_dispatch:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read

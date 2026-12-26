@@ -24,4 +24,6 @@ You can preview the production build with `pnpm run preview`.
 ## Deployment
 
 There is a GitHub action triggered after every commit on `main` which will build a Docker container, push it to GitHub
-Container Registry and trigger a re-deployment via a webhook. The project uses SvelteKit's `node-adaptor` to enable SSR. 
+Container Registry and trigger a re-deployment via a webhook. The site is prerendered with SvelteKit's
+`adapter-static` and served by nginx. Content from Directus is fetched at build time, so CMS changes only appear after
+a new build. To publish them, run the "Build and Deploy" workflow on `main` from the GitHub Actions tab.
